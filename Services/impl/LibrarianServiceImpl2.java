@@ -20,7 +20,7 @@ public class LibrarianServiceImpl2 implements LibrarianService {
 
     @Override
     public void giveBooks(String name, String level, String title, String author) {
-        boolean bookAssigned = false;
+            boolean bookAssigned = false;
         for (Student student : studentList) {
             if (student.getUserName().equalsIgnoreCase(name) && student.getStudentLevel().equalsIgnoreCase(level)) {
                 for (Books book : booksList) {
@@ -48,7 +48,7 @@ public class LibrarianServiceImpl2 implements LibrarianService {
             }
         }
 
-        System.out.println("Book  taken!");
+        System.out.println("Book taken!");
     }
 
     @Override
@@ -110,7 +110,6 @@ public class LibrarianServiceImpl2 implements LibrarianService {
         student4.setUserName("Izuu");
         student4.setStudentLevel("junior");
         student4.setUserID(103);
-
         Student student5 = new Student();
         student5.setUserName("Nzube");
         student5.setStudentLevel("senior");
