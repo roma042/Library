@@ -120,10 +120,6 @@ public class LibrarianServiceImpl2 implements LibrarianService {
         studentList.add(student3);
         studentList.add(student4);
         studentList.add(student5);
-//        System.out.println("Number of students: " + studentList.size());
-//        for (Student student : studentList) {
-//            System.out.println("Name: " + student.getUserName() + " Level: " + student.getStudentLevel() + " ID: " + student.getUserID());
-//        }
     }
 
     @Override
