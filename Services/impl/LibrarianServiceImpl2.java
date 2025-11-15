@@ -1,6 +1,5 @@
 package Services.impl;
 
-import Library.BasicUser;
 import Library.Books;
 import Library.Student;
 import Library.Teacher;
@@ -14,41 +13,23 @@ public class LibrarianServiceImpl2 implements LibrarianService {
     public static List<Student> studentList = new ArrayList<>();
     public static List<Teacher> teacherList = new ArrayList<>();
 
-    private void validation() {
-
-    }
 
     @Override
     public void giveBooks(String name, String level, String title, String author) {
-            boolean bookAssigned = false;
-        for (Student student : studentList) {
-            if (student.getUserName().equalsIgnoreCase(name) && student.getStudentLevel().equalsIgnoreCase(level)) {
-                for (Books book : booksList) {
-                    if (book.getTitle().equalsIgnoreCase(title) && (book.getAuthor().equalsIgnoreCase(author))) {
-                        System.out.println(student.getUserName() + " take the book " + book.getTitle() + " by " + book.getAuthor());
-                        booksList.remove(book);
-                        System.out.println("Total number of books in library: " + booksList.size());
-                        bookAssigned = true;
-                        return;
+        for (Books book : booksList) {
+            if (book.getTitle().equalsIgnoreCase(title) && (book.getAuthor().equalsIgnoreCase(author)) && book.getQuantity() > 0) {
+                System.out.println(name + " take the book " + book.getTitle() + " by " + book.getAuthor());
+                booksList.forEach(b -> {
+                    if (b.getBookId() == book.getBookId()) {
+                        b.setQuantity(b.getQuantity() - 1);
                     }
-                }
-            }
-        }
-        for (Teacher teacher : teacherList) {
-            if (teacher.getUserName().equalsIgnoreCase(name) && teacher.getLevel().equals(level)) {
-                for (Books book : booksList) {
-                    if (book.getTitle().equalsIgnoreCase(title) && book.getAuthor().equalsIgnoreCase(author)) {
-                        System.out.println(teacher.getUserName() + " take the book " + book.getTitle() + " by " + book.getAuthor());
-                        booksList.remove(book);
-                        System.out.println("Total number of books in library: " + booksList.size());
-                        bookAssigned = true;
-                        return;
-                    }
-                }
+                });
+                System.out.println("Total number of " + book.getTitle() + " by " + book.getAuthor() + " in library: " + book.getQuantity());
+                return;
             }
         }
 
-        System.out.println("Book taken!");
+        System.out.println("Dear " + name + " the book " + title + " is NOT available!");
     }
 
     @Override
@@ -57,26 +38,31 @@ public class LibrarianServiceImpl2 implements LibrarianService {
         book1.setTitle("Things Fall Apart");
         book1.setAuthor("Chinua Achebe");
         book1.setBookId(1);
+        book1.setQuantity(78);
 
         Books book2 = new Books();
         book2.setTitle("Purple Hibiscus");
         book2.setAuthor("Chimamanda");
         book2.setBookId(2);
+        book2.setQuantity(56);
 
         Books book3 = new Books();
         book3.setTitle("Strength of Material");
         book3.setAuthor("Oguaghamba Jidenna");
         book3.setBookId(3);
+        book3.setQuantity(34);
 
         Books book4 = new Books();
         book4.setTitle("Hydrology");
         book4.setAuthor("Chiedozie Nnaji");
         book4.setBookId(4);
+        book4.setQuantity(46);
 
         Books book5 = new Books();
         book5.setTitle("Purple Hibiscus");
         book5.setAuthor("Chimamanda");
         book5.setBookId(5);
+        book5.setQuantity(98);
 
         booksList.add(book1);
         booksList.add(book2);

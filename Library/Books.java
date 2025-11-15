@@ -4,6 +4,7 @@ public class Books {
     private String title;
     private String author;
     private int bookId;
+    private int quantity;
 
     public String getTitle() {
         return title;
@@ -27,6 +28,14 @@ public class Books {
 
     public void setBookId(int bookId) {
         this.bookId = bookId;
+    }
+
+    public int getQuantity() {
+        return quantity;
+    }
+
+    public void setQuantity(int quantity) {
+        this.quantity = quantity;
     }
 
     public Books() {
